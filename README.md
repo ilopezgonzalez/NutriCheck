@@ -1,59 +1,76 @@
 # NutriCheck
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+Aplicación web desarrollada con Angular para consultar información nutricional, ingredientes, alérgenos y puntuación Nutri-Score de productos alimentarios mediante búsqueda.
 
-## Development server
+**[Ver Demo en Vivo](https://ilopezgonzalez.github.io/NutriCheck/)**
 
-To start a local development server, run:
+> **Aviso:** Proyecto con fines exclusivamente educativos y de demostración. La información procede de una base de datos colaborativa que puede contener errores o estar desactualizada, y no sustituye al etiquetado oficial del producto ni al consejo de un profesional sanitario. Si tienes alergias o intolerancias, comprueba siempre el envase original.
 
-```bash
-ng serve
-```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Características principales
 
-## Code scaffolding
+- **Búsqueda instantánea:** consulta de productos por nombre mientras escribes.
+- **Productos de España:** solo se muestran productos comercializados en España.
+- **Control de alérgenos:** selección entre los 14 alérgenos de declaración obligatoria, aviso en cada producto y filtro para ver solo los aptos.
+- **Filtro por supermercado:** posibilidad de elegir varios a la vez.
+- **Comparador:** comparación de hasta 3 productos.
+- **Desglose nutricional:** visualización clara de calorías, macronutrientes, ingredientes, alérgenos y trazas.
+- **Indicadores visuales:** etiquetas Nutri-Score y nivel de procesamiento (NOVA).
+- **Diseño responsive:** adaptado tanto a escritorio como a dispositivos móviles.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+## Tecnologías utilizadas
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **Framework:** Angular
+- **Lenguaje:** TypeScript
+- **Estilos:** CSS3
+- **API externa:** [Open Food Facts API](https://world.openfoodfacts.org/data)
+- **Despliegue:** GitHub Pages
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+## Instalación y uso local
 
-To build the project run:
+Para ejecutar este proyecto en tu máquina local necesitas tener instalado [Node.js](https://nodejs.org/). Angular CLI se instala junto con las dependencias del proyecto.
 
-```bash
-ng build
-```
+1. **Clona el repositorio:**
+   ```bash
+   git clone https://github.com/ilopezgonzalez/NutriCheck.git
+   ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+2. **Entra en la carpeta del proyecto:**
+   ```bash
+   cd NutriCheck
+   ```
 
-## Running unit tests
+3. **Instala las dependencias:**
+   ```bash
+   npm install
+   ```
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+4. **Arranca el servidor de desarrollo:**
+   ```bash
+   npm start
+   ```
 
-```bash
-ng test
-```
+5. Abre `http://localhost:4200/` en el navegador.
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## Despliegue
 
-```bash
-ng e2e
-```
+Cada `push` a la rama `main` publica automáticamente la aplicación en GitHub Pages mediante GitHub Actions.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
+## Datos y atribución
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Datos e imágenes de productos obtenidos de [Open Food Facts](https://world.openfoodfacts.org/) (ODbL / CC-BY-SA).
+
+---
+
+## Autor
+
+© 2026 José Ignacio López González. Todos los derechos reservados.

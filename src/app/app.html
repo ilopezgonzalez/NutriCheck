@@ -4,7 +4,9 @@
     <div>
       <span class="etiqueta">OPEN FOOD FACTS · ESPAÑA</span>
       <h1>NutriCheck & Alérgenos</h1>
-      <p>Analiza productos reales de supermercado, detecta alérgenos y compara su perfil nutricional.</p>
+      <p>
+        Analiza productos reales de supermercado, detecta alérgenos y compara su perfil nutricional.
+      </p>
     </div>
   </header>
 
@@ -19,11 +21,7 @@
       @if (alergiasSeleccionadas().length > 0) {
         <div class="acciones-alergias">
           <label class="toggle-aptos">
-            <input
-              type="checkbox"
-              [checked]="soloAptos()"
-              (change)="soloAptos.set(!soloAptos())"
-            />
+            <input type="checkbox" [checked]="soloAptos()" (change)="soloAptos.set(!soloAptos())" />
             <span>Ocultar no aptos</span>
           </label>
 
@@ -95,7 +93,15 @@
           [attr.aria-pressed]="tiendasSeleccionadas().includes(tienda.tag)"
           (click)="alternarTienda(tienda.tag)"
         >
-          <img class="logo-tienda" [src]="tienda.logo" alt="" width="20" height="20" loading="lazy" (error)="$any($event.target).hidden = true" />
+          <img
+            class="logo-tienda"
+            [src]="tienda.logo"
+            alt=""
+            width="20"
+            height="20"
+            loading="lazy"
+            (error)="$any($event.target).hidden = true"
+          />
           {{ tienda.nombre }}
         </button>
       }
@@ -232,7 +238,12 @@
       }
 
       @if (hayMas()) {
-        <button type="button" class="btn-cargar-mas" [disabled]="cargandoMas() || ampliando()" (click)="cargarMas()">
+        <button
+          type="button"
+          class="btn-cargar-mas"
+          [disabled]="cargandoMas() || ampliando()"
+          (click)="cargarMas()"
+        >
           @if (cargandoMas()) {
             <span class="spinner-mini" aria-hidden="true"></span> Cargando...
           } @else {
@@ -246,7 +257,14 @@
   <!-- AVISO LEGAL -->
   <footer class="disclaimer" role="note" aria-label="Aviso legal">
     <span class="disclaimer-icono" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
         <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
         <path d="M12 9v4" />
         <path d="M12 17h.01" />
@@ -257,24 +275,27 @@
       <p>
         NutriCheck es un proyecto de carácter únicamente educativo y de demostración. La información
         mostrada (alérgenos, trazas, ingredientes y valores nutricionales) procede de
-        <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>,
-        una base de datos colaborativa que puede contener errores, datos incompletos o desactualizados.
-        No sustituye al etiquetado oficial del producto ni al consejo de un profesional sanitario o
-        dietista. Si tienes alergias o intolerancias, comprueba siempre el envase original.
-        El autor no se hace responsable de los daños o perjuicios derivados del uso de esta aplicación
-        ni de la información que ofrece, quedando exento de cualquier responsabilidad legal.
+        <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer"
+          >Open Food Facts</a
+        >, una base de datos colaborativa que puede contener errores, datos incompletos o
+        desactualizados. No sustituye al etiquetado oficial del producto ni al consejo de un
+        profesional sanitario o dietista. Si tienes alergias o intolerancias, comprueba siempre el
+        envase original. El autor no se hace responsable de los daños o perjuicios derivados del uso
+        de esta aplicación ni de la información que ofrece, quedando exento de cualquier
+        responsabilidad legal.
       </p>
     </div>
   </footer>
 
-  <!-- PIE DE PÁGINA -->
-  <footer class="pie">
-    <svg class="pie-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-    </svg>
-    <p>
-      Un saludo a los chicos del CAEM, Fadjrrrrrrr (el más feo), Ousmane (el más pesado) y Ainara
-      (tb un poco pesada)
+  <!-- DERECHOS DE AUTOR -->
+  <footer class="copyright">
+    <p class="copyright-titular">© 2026 José Ignacio López González. Todos los derechos reservados.</p>
+    <p class="copyright-fuente">
+      Datos e imágenes de productos obtenidos de
+      <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer"
+        >Open Food Facts</a
+      >
+      (ODbL / CC-BY-SA).
     </p>
   </footer>
 </main>
@@ -313,8 +334,16 @@
   @let seg = obtenerSeguridad(prod);
 
   <div class="modal-fondo" (click)="cerrarDetalle()">
-    <div class="modal-caja" role="dialog" aria-modal="true" [attr.aria-label]="prod.nombre" (click)="$event.stopPropagation()">
-      <button type="button" class="modal-cerrar" (click)="cerrarDetalle()" aria-label="Cerrar">×</button>
+    <div
+      class="modal-caja"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="prod.nombre"
+      (click)="$event.stopPropagation()"
+    >
+      <button type="button" class="modal-cerrar" (click)="cerrarDetalle()" aria-label="Cerrar">
+        ×
+      </button>
 
       <div class="detalle-cabecera">
         <img [src]="prod.imagen" [alt]="prod.nombre" />
@@ -335,7 +364,8 @@
           @if (seg.estado === 'peligro') {
             <strong>Alerta de alergia:</strong> Contiene {{ traducirLista(seg.detectados) }}.
           } @else if (seg.estado === 'trazas') {
-            <strong>Precaución:</strong> Puede contener trazas de {{ traducirLista(seg.trazasDetectadas) }}.
+            <strong>Precaución:</strong> Puede contener trazas de
+            {{ traducirLista(seg.trazasDetectadas) }}.
           } @else {
             <strong>Producto seguro:</strong> No se han detectado tus alérgenos seleccionados.
           }
@@ -349,7 +379,11 @@
             <div class="fila-nutriente">
               <span>{{ fila.etiqueta }}</span>
               <strong>
-                {{ prod.nutrientes[fila.clave] !== null ? prod.nutrientes[fila.clave] + ' ' + fila.unidad : 'No declarado' }}
+                {{
+                  prod.nutrientes[fila.clave] !== null
+                    ? prod.nutrientes[fila.clave] + ' ' + fila.unidad
+                    : 'No declarado'
+                }}
               </strong>
             </div>
           }
@@ -378,10 +412,25 @@
 <!-- MODAL 2: TABLA COMPARATIVA LADO A LADO -->
 @if (modalComparadorAbierto()) {
   <div class="modal-fondo" (click)="modalComparadorAbierto.set(false)">
-    <div class="modal-caja modal-ancho" role="dialog" aria-modal="true" aria-label="Comparativa nutricional" (click)="$event.stopPropagation()">
-      <button type="button" class="modal-cerrar" (click)="modalComparadorAbierto.set(false)" aria-label="Cerrar">×</button>
+    <div
+      class="modal-caja modal-ancho"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Comparativa nutricional"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        type="button"
+        class="modal-cerrar"
+        (click)="modalComparadorAbierto.set(false)"
+        aria-label="Cerrar"
+      >
+        ×
+      </button>
       <h2>Comparativa Nutricional (por 100 g)</h2>
-      <p class="subtitulo-modal">Los valores resaltados en verde indican la mejor opción nutricional de cada fila.</p>
+      <p class="subtitulo-modal">
+        Los valores resaltados en verde indican la mejor opción nutricional de cada fila.
+      </p>
 
       <div class="tabla-responsive">
         <table class="tabla-comparativa">
@@ -408,7 +457,11 @@
                 <td class="col-etiqueta">{{ fila.etiqueta }}</td>
                 @for (prod of comparados(); track prod.codigo) {
                   <td [class.celda-ganadora]="esMejorValor(prod, fila)">
-                    {{ prod.nutrientes[fila.clave] !== null ? prod.nutrientes[fila.clave] + ' ' + fila.unidad : '—' }}
+                    {{
+                      prod.nutrientes[fila.clave] !== null
+                        ? prod.nutrientes[fila.clave] + ' ' + fila.unidad
+                        : '—'
+                    }}
                   </td>
                 }
               </tr>
@@ -434,7 +487,14 @@
       <div class="aviso-banner" aria-hidden="true"></div>
       <!-- Fuera de la banda (que recorta su contenido) para que el sello no quede cortado -->
       <span class="aviso-sello" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
           <path d="M12 9v4" />
           <path d="M12 17h.01" />
@@ -447,14 +507,22 @@
 
         <p id="aviso-texto" class="aviso-intro aviso-anim" style="--d: 2">
           NutriCheck es un proyecto de carácter <strong>únicamente educativo</strong> y de
-          demostración. Por ello, su autor queda <strong>exento de cualquier responsabilidad legal</strong>
+          demostración. Por ello, su autor queda
+          <strong>exento de cualquier responsabilidad legal</strong>
           derivada del uso de la aplicación o de la información que ofrece.
         </p>
 
         <ul class="aviso-puntos">
           <li class="aviso-anim" style="--d: 3">
             <span class="punto-icono punto-datos" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <ellipse cx="12" cy="5" rx="9" ry="3" />
                 <path d="M3 5v14a9 3 0 0 0 18 0V5" />
                 <path d="M3 12a9 3 0 0 0 18 0" />
@@ -462,13 +530,21 @@
             </span>
             <span>
               Los datos proceden de
-              <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>,
-              una base colaborativa que puede contener errores o estar desactualizada.
+              <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer"
+                >Open Food Facts</a
+              >, una base colaborativa que puede contener errores o estar desactualizada.
             </span>
           </li>
           <li class="aviso-anim" style="--d: 4">
             <span class="punto-icono punto-salud" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <path d="M11 2v2" />
                 <path d="M5 2v2" />
                 <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
@@ -476,13 +552,24 @@
                 <circle cx="20" cy="10" r="2" />
               </svg>
             </span>
-            <span>No sustituye al etiquetado oficial ni al consejo de un profesional sanitario.</span>
+            <span
+              >No sustituye al etiquetado oficial ni al consejo de un profesional sanitario.</span
+            >
           </li>
           <li class="aviso-anim" style="--d: 5">
             <span class="punto-icono punto-envase" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <path d="m7.5 4.27 9 5.15" />
-                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                <path
+                  d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"
+                />
                 <path d="m3.3 7 8.7 5 8.7-5" />
                 <path d="M12 22V12" />
               </svg>
@@ -491,7 +578,13 @@
           </li>
         </ul>
 
-        <button #botonAviso type="button" class="btn-aviso aviso-anim" style="--d: 6" (click)="aceptarAviso()">
+        <button
+          #botonAviso
+          type="button"
+          class="btn-aviso aviso-anim"
+          style="--d: 6"
+          (click)="aceptarAviso()"
+        >
           Entendido, continuar
         </button>
       </div>
