@@ -71,6 +71,10 @@ Datos e imágenes de productos obtenidos de [Open Food Facts](https://world.open
 
 ---
 
-## Autor
+## Autor y licencia
 
-© 2026 José Ignacio López González. Todos los derechos reservados.
+© 2026 José Ignacio López González.
+
+El código de este proyecto se distribuye bajo la [licencia MIT](LICENSE).
+
+La licencia MIT cubre únicamente el código. Los datos e imágenes de Open Food Facts conservan sus propias licencias, y los nombres y logotipos de los supermercados son marcas de sus respectivos propietarios.

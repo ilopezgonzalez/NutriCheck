@@ -1090,6 +1090,7 @@ h1, h2, h3, h4, p {
   color: var(--tinta-2);
 }
 
+.copyright-titular a,
 .copyright-fuente a {
   font-weight: 700;
   color: var(--bosque-2);
@@ -1098,6 +1099,7 @@ h1, h2, h3, h4, p {
   transition: color 0.2s ease;
 }
 
+.copyright-titular a:hover,
 .copyright-fuente a:hover {
   color: var(--menta);
 }
