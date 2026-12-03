@@ -28,6 +28,7 @@ Aplicación web desarrollada con Angular para consultar información nutricional
 - **Estilos:** CSS3
 - **API externa:** [Open Food Facts API](https://world.openfoodfacts.org/data)
 - **Despliegue:** GitHub Pages
+- **Asistencia al desarrollo:** Claude Code (Anthropic)
 
 ---
 
@@ -36,21 +37,25 @@ Aplicación web desarrollada con Angular para consultar información nutricional
 Para ejecutar este proyecto en tu máquina local necesitas tener instalado [Node.js](https://nodejs.org/). Angular CLI se instala junto con las dependencias del proyecto.
 
 1. **Clona el repositorio:**
+
    ```bash
    git clone https://github.com/ilopezgonzalez/NutriCheck.git
    ```
 
 2. **Entra en la carpeta del proyecto:**
+
    ```bash
    cd NutriCheck
    ```
 
 3. **Instala las dependencias:**
+
    ```bash
    npm install
    ```
 
 4. **Arranca el servidor de desarrollo:**
+
    ```bash
    npm start
    ```
