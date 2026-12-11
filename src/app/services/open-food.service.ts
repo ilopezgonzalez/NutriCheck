@@ -429,7 +429,12 @@ export class OpenFoodService {
       return { estado: 'trazas', detectados: [], trazasDetectadas };
     }
 
-    // Prioridad 3: Limpio de alérgenos y trazas -> Apto (Verde)
+    // Prioridad 3: la ficha no tiene ni alérgenos ni ingredientes -> no se puede afirmar que sea apto
+    if (producto.alergenos.length === 0 && !producto.tieneIngredientes) {
+      return { estado: 'sin-datos', detectados: [], trazasDetectadas: [] };
+    }
+
+    // Prioridad 4: Limpio de alérgenos y trazas -> Apto (Verde)
     return { estado: 'apto', detectados: [], trazasDetectadas: [] };
   }
 
@@ -480,6 +485,7 @@ export class OpenFoodService {
         raw.ingredients_text_es?.trim() ||
         raw.ingredients_text?.trim() ||
         'Lista de ingredientes no disponible.',
+      tieneIngredientes: Boolean(raw.ingredients_text_es?.trim() || raw.ingredients_text?.trim()),
       nutrientes: {
         calorias: this.redondear(n['energy-kcal_100g']),
         grasas: this.redondear(n.fat_100g),

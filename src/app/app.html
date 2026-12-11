@@ -22,7 +22,25 @@
         <div class="acciones-alergias">
           <label class="toggle-aptos">
             <input type="checkbox" [checked]="soloAptos()" (change)="soloAptos.set(!soloAptos())" />
-            <span>Ocultar no aptos</span>
+            <span>Ocultar con alérgenos</span>
+          </label>
+
+          <label class="toggle-aptos">
+            <input
+              type="checkbox"
+              [checked]="ocultarTrazas()"
+              (change)="ocultarTrazas.set(!ocultarTrazas())"
+            />
+            <span>Ocultar con trazas</span>
+          </label>
+
+          <label class="toggle-aptos">
+            <input
+              type="checkbox"
+              [checked]="ocultarSinDatos()"
+              (change)="ocultarSinDatos.set(!ocultarSinDatos())"
+            />
+            <span>Ocultar sin información</span>
           </label>
 
           <button type="button" class="btn-limpiar" (click)="limpiarAlergias()">
@@ -161,6 +179,9 @@
                     {{ traducirAlergeno(tag) }}{{ last ? '' : ', ' }}
                   }
                 }
+                @case ('sin-datos') {
+                  <strong>Sin información suficiente</strong>
+                }
                 @default {
                   <strong>Apto según tu perfil</strong>
                 }
@@ -217,8 +238,8 @@
           de {{ totalApi() }}
         }
         productos
-        @if (soloAptos() && productosVisibles().length !== productos().length) {
-          ({{ productosVisibles().length }} aptos)
+        @if (productosVisibles().length !== productos().length) {
+          ({{ productosVisibles().length }} visibles con tus filtros)
         }
       </p>
 
@@ -374,6 +395,9 @@
           } @else if (seg.estado === 'trazas') {
             <strong>Precaución:</strong> Puede contener trazas de
             {{ traducirLista(seg.trazasDetectadas) }}.
+          } @else if (seg.estado === 'sin-datos') {
+            <strong>Sin información suficiente:</strong> La ficha no incluye alérgenos ni
+            ingredientes. Comprueba el envase antes de consumirlo.
           } @else {
             <strong>Producto seguro:</strong> No se han detectado tus alérgenos seleccionados.
           }

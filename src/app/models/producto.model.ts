@@ -70,6 +70,7 @@ export interface Producto {
   alergenos: string[];
   trazas: string[];
   ingredientes: string;
+  tieneIngredientes: boolean; // false si la ficha no trae lista de ingredientes
   nutrientes: Nutrientes100g;
 }
 
@@ -104,9 +105,9 @@ export const CATALOGO_ALERGENOS: AlergenoInfo[] = [
   { tag: 'en:sulphur-dioxide-and-sulphites', nombre: 'Sulfitos', etiquetaFiltro: 'Sin Sulfitos' }
 ];
 
-// Los 3 posibles resultados del semáforo de seguridad
+// Los 4 posibles resultados del semáforo de seguridad
 
-export type EstadoAlergia = 'apto' | 'trazas' | 'peligro';
+export type EstadoAlergia = 'apto' | 'trazas' | 'peligro' | 'sin-datos';
 // ============================================================================
 // 4. SUPERMERCADOS (etiquetas del campo 'stores' de Open Food Facts)
 // ============================================================================

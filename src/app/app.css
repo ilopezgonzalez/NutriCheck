@@ -138,6 +138,7 @@ h1, h2, h3, h4, p {
 
 .acciones-alergias {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
@@ -481,6 +482,11 @@ h1, h2, h3, h4, p {
 .banner-seguridad[data-estado='apto'] {
   background: var(--menta-suave);
   color: #0c6b45;
+}
+
+.banner-seguridad[data-estado='sin-datos'] {
+  background: #eceeed;
+  color: #4a524e;
 }
 
 .banner-seguridad.redondo {

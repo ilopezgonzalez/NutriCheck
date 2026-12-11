@@ -69,6 +69,8 @@ export class App implements OnInit {
   readonly busquedaRealizada = signal<boolean>(false);
   readonly alergiasSeleccionadas = signal<string[]>(this.cargarAlergiasGuardadas());
   readonly soloAptos = signal<boolean>(false);
+  readonly ocultarTrazas = signal<boolean>(false);
+  readonly ocultarSinDatos = signal<boolean>(false);
 
   // Paginación de resultados
   private terminoActual = '';
@@ -115,12 +117,23 @@ export class App implements OnInit {
   readonly productosVisibles = computed(() => {
     const lista = this.productos();
 
-    if (!this.soloAptos() || this.alergiasSeleccionadas().length === 0) {
+    const sinPeligro = this.soloAptos();
+    const sinTrazas = this.ocultarTrazas();
+    const sinDudosos = this.ocultarSinDatos();
+    if ((!sinPeligro && !sinTrazas && !sinDudosos) || this.alergiasSeleccionadas().length === 0) {
       return lista;
     }
 
+    // Cada interruptor oculta un nivel de riesgo: alérgeno confirmado o posibles trazas
     const seguridad = this.seguridadPorCodigo();
-    return lista.filter((prod) => seguridad.get(prod.codigo)?.estado !== 'peligro');
+    return lista.filter((prod) => {
+      const estado = seguridad.get(prod.codigo)?.estado;
+      return (
+        !(sinPeligro && estado === 'peligro') &&
+        !(sinTrazas && estado === 'trazas') &&
+        !(sinDudosos && estado === 'sin-datos')
+      );
+    });
   });
 
   // Mejor valor de cada nutriente entre los productos comparados
@@ -321,6 +334,8 @@ export class App implements OnInit {
   limpiarAlergias(): void {
     this.alergiasSeleccionadas.set([]);
     this.soloAptos.set(false);
+    this.ocultarTrazas.set(false);
+    this.ocultarSinDatos.set(false);
     try {
       localStorage.removeItem(STORAGE_ALERGIAS);
     } catch {
