@@ -1,15 +1,27 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
+import { vi } from 'vitest';
 import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
+    // El DOM de las pruebas no incluye estos observadores del navegador
+    class ObservadorVacio {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+    vi.stubGlobal('ResizeObserver', ObservadorVacio);
+    vi.stubGlobal('IntersectionObserver', ObservadorVacio);
+
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideHttpClient()],
     })
       .compileComponents();
   });
+
+  afterEach(() => vi.unstubAllGlobals());
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
